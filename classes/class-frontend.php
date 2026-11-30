@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currencies Frontend Class
+ * Tour Operator Currencies Frontend Class
  *
  * @package   LSX Currencies
  * @author    LightSpeed

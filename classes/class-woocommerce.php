@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currencies WooCommerce Integration
+ * Tour Operator Currencies WooCommerce Integration
  *
  * @package   LSX Currencies
  * @author    LightSpeed
@@ -70,7 +70,7 @@ class WooCommerce {
 	}
 
 	/**
-	 * Sync the LSX Currencies base currency to the WooCommerce store currency.
+	 * Sync the Tour Operator Currencies base currency to the WooCommerce store currency.
 	 *
 	 * @param string $currency Current base currency code.
 	 * @return string

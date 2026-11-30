@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currency FacetWP Class
+ * Tour Operator Currencies FacetWP Class
  *
  * @package   LSX Currencies
  * @author    LightSpeed

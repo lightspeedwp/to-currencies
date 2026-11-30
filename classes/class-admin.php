@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currencies Admin Class
+ * Tour Operator Currencies Admin Class
  *
  * Integrates with the Tour Operator settings page using the same hooks and
  * field-registration pattern as lsx\admin\Settings:

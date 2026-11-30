@@ -1,6 +1,6 @@
 {
     "name": "lightspeeddevelopment/lsx-currencies",
-    "description": "The LSX Currencies plugin will allow you to configure currencies in the backend of your WordPress website and enable a currency switcher on the frontend of your website for users to change prices to their preferred currency.",
+    "description": "The Tour Operator Currencies plugin will allow you to configure currencies in the backend of your WordPress website and enable a currency switcher on the frontend of your website for users to change prices to their preferred currency.",
     "type": "wordpress-plugin",
     "require": {
         "php": ">=7.2",
