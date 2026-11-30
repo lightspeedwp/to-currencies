@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: LSX Currencies
- * Plugin URI:  https://www.lsdev.biz/product/lsx-currencies
+ * Plugin Name: Tour Operator Currencies
+ * Plugin URI:  https://github.com/lightspeedwp/to-currencies
  * Description: Currency switcher for Tour Operator — lets visitors choose their preferred display currency. Requires WordPress 7.0+.
  * Version:     2.0.0
  * Author:      LightSpeed
- * Author URI:  https://www.lsdev.biz/
+ * Author URI:  https://lightspeedwp.agency/
  * License:     GPL3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: lsx-currencies

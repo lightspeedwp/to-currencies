@@ -1,7 +1,6 @@
-=== LSX Currencies ===
+=== Tour Operator Currencies ===
 Contributors: feedmymedia, lightspeedwp, eleshar, krugazul, jacquesvdh, ignusvermaak
-Donate link: https://lsdev.biz/lsx/donate/
-Tags: lsx, gutenberg, currency switcher, currencies, currency converter
+Tags: tour operator, currency switcher, currencies, currency converter, exchange rates
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.0
@@ -9,39 +8,28 @@ Stable tag: 2.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
-This plugin gives your users the ability to switch between currencies when viewing a product or service. 
+Lets visitors to a Tour Operator site switch the currency that tour and accommodation prices are shown in.
 
 == Description ==
 
-Choose the currencies you want to support and your base currency and you are good to go!
+Choose your base currency and the additional currencies you want to offer under Tour Operator's settings, then add the Currency Switcher block to a Navigation block. Prices are converted with live exchange rates.
 
-== Works with the LSX Theme ==
+Tour Operator Currencies works with any block theme and requires the [Tour Operator](https://github.com/lightspeedwp/tour-operator) plugin.
 
-The [LSX Theme](https://www.lsdev.biz/lsx/) works perfectly with the Currencies Extension. We are always updating our software to add functionality, and maintain latest security protocols.
+== Exchange rates ==
 
-== It's free, and always will be. ==
+The plugin offers a free and a paid exchange-rate source:
 
-We’re firm believers in open source - that’s why the [LSX Currencies plugin](https://www.lsdev.biz/lsx/extensions/lsx-currencies/) is free, and that won't change. We are constantly maintaining and updating our extension so you have the latest and greatest abilities on your LSX Theme powered site.
-
-== Documentation ==
-
-[LSX Currencies Documentation](https://www.lsdev.biz/lsx/documentation/lsx-extensions/lsx-currencies/) has everything you need to use the plugin.
-
-The plugin offers paid and free API options:
-
-Paid API - https://openexchangerates.org - this allows you greater choice of currencies, and the rates refresh more frequently.
-
-Free API - https://exchangeratesapi.io/
+* Free: https://exchangeratesapi.io/
+* Paid: https://openexchangerates.org/ gives more currencies and refreshes the rates more often. Add the API key under Tour Operator's settings.
 
 == Support ==
 
-Contact the [LightSpeed](https://lsdev.biz/) for assistance via the [LSX support form](https://www.lsdev.biz/lsx/support/).
-
-If you are experiencing issues with the LSX Currencies Plugin & have experience with Github, please log any bug issues you are having on the [LSX Currencies Github Issues](https://github.com/lightspeeddevelopment/lsx-currencies/issues/) page.
+Contact [LightSpeed](https://lightspeedwp.agency/) for help, or log bugs on the [Tour Operator Currencies GitHub issues](https://github.com/lightspeedwp/to-currencies/issues) page.
 
 == Contributing ==
 
-If you're a developer who's spotted a bug issue and have a fix, or simply have functionality you think would extend our core theme, we are always happy to accept your contribution! Visit the [LSX Currencies Plugin on Github](https://github.com/lightspeeddevelopment/lsx-currencies/) and submit a Pull Request with your updates.
+Found a bug and have a fix, or want to extend the plugin? Open a pull request against the `develop` branch of [Tour Operator Currencies on GitHub](https://github.com/lightspeedwp/to-currencies).
 
 
 == Screenshots ==
@@ -60,4 +48,4 @@ If you're a developer who's spotted a bug issue and have a fix, or simply have f
 * Added WooCommerce and FacetWP integration classes.
 * Requires WordPress 7.0+ and PHP 8.0+.
 
-[Full changelog on GitHub](https://github.com/lightspeeddevelopment/lsx-currencies/blob/master/changelog.md).
+[Full changelog on GitHub](https://github.com/lightspeedwp/to-currencies/blob/develop/changelog.md).

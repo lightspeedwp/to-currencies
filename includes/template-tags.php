@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currencies Template Tags
+ * Tour Operator Currencies Template Tags
  *
  * @package   LSX Currencies
  * @author    LightSpeed

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
-"Project-Id-Version: LSX Currencies 2.0.0\n"
+"Project-Id-Version: Tour Operator Currencies 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lsx-currencies\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,12 +16,12 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: lsx-currencies.php
-msgid "LSX Currencies"
+msgid "Tour Operator Currencies"
 msgstr ""
 
 #. Plugin URI of the plugin
 #: lsx-currencies.php
-msgid "https://www.lsdev.biz/product/lsx-currencies"
+msgid "https://github.com/lightspeedwp/to-currencies"
 msgstr ""
 
 #. Description of the plugin
@@ -36,7 +36,7 @@ msgstr ""
 
 #. Author URI of the plugin
 #: lsx-currencies.php
-msgid "https://www.lsdev.biz/"
+msgid "https://lightspeedwp.agency/"
 msgstr ""
 
 #: classes/class-admin.php:89

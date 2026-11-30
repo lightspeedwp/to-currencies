@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currencies Block Class
+ * Tour Operator Currencies Block Class
  *
  * @package   LSX Currencies
  * @author    LightSpeed
@@ -97,14 +97,14 @@ class Block {
 			wp_enqueue_script( 'lsx-moneyjs', LSX_CURRENCIES_URL . 'assets/js/vendor/money.min.js', array(), LSX_CURRENCIES_VER, true );
 		} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( 'LSX Currencies: vendor file missing — ' . $money_path );
+			error_log( 'Tour Operator Currencies: vendor file missing — ' . $money_path );
 		}
 
 		if ( file_exists( $acctg_path ) ) {
 			wp_enqueue_script( 'lsx-accountingjs', LSX_CURRENCIES_URL . 'assets/js/vendor/accounting.min.js', array(), LSX_CURRENCIES_VER, true );
 		} elseif ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( 'LSX Currencies: vendor file missing — ' . $acctg_path );
+			error_log( 'Tour Operator Currencies: vendor file missing — ' . $acctg_path );
 		}
 
 		// Pass params to the block's view script.
