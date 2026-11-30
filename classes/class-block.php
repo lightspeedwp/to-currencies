@@ -85,6 +85,10 @@ class Block {
 				'removeDecimals'    => lsx_currencies()->remove_decimals,
 				'convertToSingle'   => lsx_currencies()->convert_to_single,
 				'ratesMessage'      => $frontend->rates_message,
+				'i18n'              => array(
+					/* translators: %s: Currency code, such as USD. */
+					'pricesShownIn' => __( 'Prices are now shown in %s.', 'lsx-currencies' ),
+				),
 			)
 		);
 
