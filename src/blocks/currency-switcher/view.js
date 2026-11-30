@@ -62,6 +62,37 @@
 
 	const decimalPlaces = params.removeDecimals ? 0 : 2;
 
+	/**
+	 * Find the amount and currency a price was rendered in.
+	 *
+	 * A price carries a `data-price-{CODE}` attribute for the currency it is
+	 * stored in, which is the post's own currency (a tour priced in ZAR) and
+	 * not always the site's base currency.
+	 *
+	 * @param {Element} wrapper The .amount.lsx-currencies span.
+	 * @param {Element} valueEl Its .value span.
+	 * @return {{code: string, amount: number}|null} Source price, or null.
+	 */
+	function getSourcePrice( wrapper, valueEl ) {
+		let found = null;
+
+		[ valueEl, wrapper ].forEach( function ( el ) {
+			Array.prototype.forEach.call( el.attributes, function ( attr ) {
+				const match = /^data-price-([a-z]{3})$/i.exec( attr.name );
+				if ( ! match || attr.value === '' || isNaN( parseFloat( attr.value ) ) ) {
+					return;
+				}
+				const code = match[ 1 ].toUpperCase();
+				// Prefer the base currency when a price carries several.
+				if ( ! found || code === params.base ) {
+					found = { code, amount: parseFloat( attr.value ) };
+				}
+			} );
+		} );
+
+		return found;
+	}
+
 	function updatePrices( targetCurrency ) {
 		if ( typeof fx === 'undefined' || typeof accounting === 'undefined' ) {
 			return;
@@ -73,23 +104,31 @@
 				return;
 			}
 
+			const source = getSourcePrice( wrapper, valueEl );
+			if ( ! source ) {
+				return;
+			}
+
+			// A price set for the target currency itself (multiple prices) wins over a conversion.
 			const dataKey = 'data-price-' + targetCurrency;
 			const rawAttr = wrapper.getAttribute( dataKey ) || valueEl.getAttribute( dataKey );
+			let shownCurrency = targetCurrency;
 			let converted;
 
-			if ( rawAttr !== null && rawAttr !== '' ) {
+			if ( rawAttr !== null && rawAttr !== '' && ! isNaN( parseFloat( rawAttr ) ) ) {
 				converted = parseFloat( rawAttr );
+			} else if ( source.code === targetCurrency ) {
+				converted = source.amount;
 			} else {
-				const basePriceAttr = 'data-price-' + params.base;
-				const basePrice = parseFloat(
-					wrapper.getAttribute( basePriceAttr ) ||
-					valueEl.getAttribute( basePriceAttr ) ||
-					0
-				);
 				try {
-					converted = fx( basePrice ).from( params.base ).to( targetCurrency );
+					converted = fx( source.amount ).from( source.code ).to( targetCurrency );
 				} catch ( e ) {
-					converted = basePrice;
+					converted = NaN;
+				}
+				// Without a rate, keep the price in its own currency rather than mislabel it.
+				if ( ! isFinite( converted ) ) {
+					converted = source.amount;
+					shownCurrency = source.code;
 				}
 			}
 
@@ -97,10 +136,37 @@
 
 			const iconEl = wrapper.querySelector( '.currency-icon' );
 			if ( iconEl ) {
-				iconEl.className = 'currency-icon ' + targetCurrency.toLowerCase();
-				iconEl.textContent = targetCurrency;
+				iconEl.className = 'currency-icon ' + shownCurrency.toLowerCase();
+				// Keep the label hidden when the price was rendered without one.
+				if ( iconEl.textContent !== '' ) {
+					iconEl.textContent = shownCurrency;
+				}
 			}
 		} );
+	}
+
+	// -------------------------------------------------------------------------
+	// Announce the chosen currency to screen readers
+	// -------------------------------------------------------------------------
+
+	let liveRegion = null;
+
+	function announce( code ) {
+		if ( ! params.i18n || ! params.i18n.pricesShownIn ) {
+			return;
+		}
+		if ( ! liveRegion ) {
+			liveRegion = document.createElement( 'div' );
+			liveRegion.className = 'screen-reader-text';
+			liveRegion.setAttribute( 'role', 'status' );
+			liveRegion.setAttribute( 'aria-live', 'polite' );
+			document.body.appendChild( liveRegion );
+		}
+		// Clear first, so the same message is announced again.
+		liveRegion.textContent = '';
+		window.setTimeout( function () {
+			liveRegion.textContent = params.i18n.pricesShownIn.replace( '%s', code );
+		}, 100 );
 	}
 
 	// -------------------------------------------------------------------------
@@ -196,6 +262,7 @@
 
 		setCookie( 'lsx_currencies_choice', code );
 		updatePrices( code );
+		announce( code );
 
 		document.querySelectorAll( '.wp-block-lsx-currencies-currency-switcher' ).forEach( function ( switcher ) {
 			updateSwitcher( switcher, code, previous );
