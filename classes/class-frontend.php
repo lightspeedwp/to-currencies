@@ -127,17 +127,19 @@ class Frontend {
 	}
 
 	/**
-	 * Returns the symbols array for enabled additional currencies.
+	 * Returns the symbols array for the base currency and the enabled
+	 * additional currencies.
 	 *
 	 * @return array<string,string>
 	 */
 	public function get_available_symbols() {
-		$symbols             = array();
-		$additional_currencies = lsx_currencies()->additional_currencies;
+		$symbols               = array();
+		$additional_currencies = (array) lsx_currencies()->additional_currencies;
 		$all_symbols           = lsx_currencies()->currency_symbols;
+		$codes                 = array_merge( array( lsx_currencies()->base_currency ), array_keys( $additional_currencies ) );
 
-		if ( ! empty( $additional_currencies ) ) {
-			foreach ( array_keys( $additional_currencies ) as $code ) {
+		if ( ! empty( $codes ) ) {
+			foreach ( $codes as $code ) {
 				$code = strtoupper( sanitize_key( $code ) );
 				if ( isset( $all_symbols[ $code ] ) ) {
 					$symbols[ $code ] = $all_symbols[ $code ];
