@@ -81,7 +81,13 @@ class Block {
 				'base'              => $base_currency,
 				'current'           => $current_currency,
 				'rates'             => $frontend->rates ?: array(),
-				'symbols'           => $frontend->get_available_symbols(),
+				// The symbols are HTML entities; view.js sets them as text.
+				'symbols'           => array_map(
+					static function ( $symbol ) {
+						return html_entity_decode( $symbol, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+					},
+					$frontend->get_available_symbols()
+				),
 				'removeDecimals'    => lsx_currencies()->remove_decimals,
 				'convertToSingle'   => lsx_currencies()->convert_to_single,
 				'ratesMessage'      => $frontend->rates_message,
