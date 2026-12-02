@@ -13,6 +13,7 @@
 
 ### Fixed
 - The Currency Switcher block with **Show symbol** on showed the symbol's HTML entity, such as `ZAR &#82;`, after a visitor switched currency. The symbols are now decoded before they reach `view.js`, which sets them as text.
+- The Currency Switcher block lost the base currency's symbol (USD $ became USD) after a visitor switched away and back, because the symbols sent to `view.js` left out the base currency.
 - Prices stored in a post's own currency now convert. A tour priced in ZAR on a USD-base site carries only `data-price-ZAR`, and the switcher looked for `data-price-USD`, so it showed 0 on page load and after every switch. `view.js` now converts from whichever `data-price-{CODE}` the price carries (the base currency first), and keeps a price in its own currency, with its own label, when there is no exchange rate instead of mislabelling it.
 - Choosing a currency is announced to screen readers ("Prices are now shown in EUR.") through a polite live region.
 - Exchange rate fetching in `class-frontend.php` now persists rates via `get_option()`/`update_option()` instead of `set_transient()`/`get_transient()`, so a failed OpenExchangeRates API request can no longer wipe out the last known good rates — the cached values now only get overwritten on a successful response.
