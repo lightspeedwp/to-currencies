@@ -1,14 +1,14 @@
 <?php
 /**
- * LSX Currency Main Class
+ * Tour Operator Currency Switcher Main Class
  *
- * @package   LSX Currencies
+ * @package   Tour Operator Currency Switcher
  * @author    LightSpeed
  * @license   GPL3
  * @copyright 2024 LightSpeed
  */
 
-namespace lsx\currencies\classes;
+namespace to\currency\classes;
 
 /**
  * The main plugin class.
@@ -18,27 +18,27 @@ class Currencies {
 	/**
 	 * Singleton instance.
 	 *
-	 * @var \lsx\currencies\classes\Currencies
+	 * @var \to\currency\classes\Currencies
 	 */
 	private static $instance;
 
-	/** @var \lsx\currencies\classes\Admin */
+	/** @var \to\currency\classes\Admin */
 	public $admin;
 
-	/** @var \lsx\currencies\classes\Frontend */
+	/** @var \to\currency\classes\Frontend */
 	public $frontend;
 
-	/** @var \lsx\currencies\classes\Block */
+	/** @var \to\currency\classes\Block */
 	public $block;
 
-	/** @var \lsx\currencies\classes\WooCommerce */
+	/** @var \to\currency\classes\WooCommerce */
 	public $woocommerce;
 
-	/** @var \lsx\currencies\classes\FacetWP */
+	/** @var \to\currency\classes\FacetWP */
 	public $facetwp;
 
 	/** @var string */
-	public $plugin_slug = 'lsx-currencies';
+	public $plugin_slug = 'to-currencies';
 
 	/** @var string Exchange rates API endpoint */
 	public $api_url = 'https://api.exchangeratesapi.io/latest?base=USD';
@@ -71,14 +71,76 @@ class Currencies {
 	 * Constructor.
 	 */
 	public function __construct() {
+		add_action( 'plugins_loaded', array( $this, 'maybe_migrate' ), 5 );
 		add_action( 'plugins_loaded', array( $this, 'plugins_loaded' ) );
 		add_action( 'plugins_loaded', array( $this, 'set_defaults' ) );
 	}
 
 	/**
+	 * One-time migration from the LSX Currencies names to the Tour Operator
+	 * Currency Switcher names. Runs once per site, before settings are read.
+	 *
+	 * - Settings keys in lsx_to_settings: lsx_currencies_* → to_currency_*.
+	 * - Exchange-rate options: lsx_currencies_rates* → to_currency_rates*.
+	 * - Saved block markup: lsx-currencies/currency-switcher → to-currencies/currency-switcher.
+	 */
+	public function maybe_migrate() {
+		if ( get_option( 'to_currency_migrated' ) ) {
+			return;
+		}
+
+		// Settings stored inside Tour Operator's option.
+		$settings = get_option( 'lsx_to_settings', array() );
+		if ( is_array( $settings ) ) {
+			$changed = false;
+			foreach ( $settings as $key => $value ) {
+				if ( 0 === strpos( $key, 'lsx_currencies_' ) ) {
+					$new_key = 'to_currency_' . substr( $key, strlen( 'lsx_currencies_' ) );
+					if ( ! array_key_exists( $new_key, $settings ) ) {
+						$settings[ $new_key ] = $value;
+					}
+					unset( $settings[ $key ] );
+					$changed = true;
+				}
+			}
+			if ( $changed ) {
+				update_option( 'lsx_to_settings', $settings );
+			}
+		}
+
+		// Exchange-rate cache options.
+		foreach ( array( 'rates', 'rates_updated' ) as $suffix ) {
+			$old = get_option( 'lsx_currencies_' . $suffix, null );
+			if ( null !== $old && false === get_option( 'to_currency_' . $suffix, false ) ) {
+				update_option( 'to_currency_' . $suffix, $old, false );
+			}
+			delete_option( 'lsx_currencies_' . $suffix );
+		}
+		delete_option( 'lsx_currencies_rates_lock' );
+
+		// Saved block markup (posts, navigation menus, templates, synced patterns).
+		global $wpdb;
+		$updated = $wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$wpdb->posts} SET post_content = REPLACE( REPLACE( post_content, %s, %s ), %s, %s ) WHERE post_content LIKE %s",
+				'wp:lsx-currencies/',
+				'wp:to-currencies/',
+				'wp-block-lsx-currencies-',
+				'wp-block-to-currencies-',
+				'%' . $wpdb->esc_like( 'lsx-currencies' ) . '%'
+			)
+		);
+		if ( $updated ) {
+			wp_cache_flush();
+		}
+
+		update_option( 'to_currency_migrated', TO_CURRENCY_VER );
+	}
+
+	/**
 	 * Return singleton instance.
 	 *
-	 * @return \lsx\currencies\classes\Currencies
+	 * @return \to\currency\classes\Currencies
 	 */
 	public static function init() {
 		if ( ! isset( self::$instance ) ) {
@@ -91,26 +153,26 @@ class Currencies {
 	 * Load sub-classes after all plugins are loaded.
 	 */
 	public function plugins_loaded() {
-		require_once LSX_CURRENCIES_PATH . 'classes/class-admin.php';
+		require_once TO_CURRENCY_PATH . 'classes/class-admin.php';
 		$this->admin = Admin::init();
 
-		require_once LSX_CURRENCIES_PATH . 'classes/class-frontend.php';
+		require_once TO_CURRENCY_PATH . 'classes/class-frontend.php';
 		$this->frontend = Frontend::init();
 
-		require_once LSX_CURRENCIES_PATH . 'classes/class-block.php';
+		require_once TO_CURRENCY_PATH . 'classes/class-block.php';
 		$this->block = Block::init();
 
 		if ( class_exists( 'WooCommerce' ) ) {
-			require_once LSX_CURRENCIES_PATH . 'classes/class-woocommerce.php';
+			require_once TO_CURRENCY_PATH . 'classes/class-woocommerce.php';
 			$this->woocommerce = WooCommerce::init();
 		}
 
 		if ( class_exists( 'FacetWP' ) ) {
-			require_once LSX_CURRENCIES_PATH . 'classes/class-facetwp.php';
+			require_once TO_CURRENCY_PATH . 'classes/class-facetwp.php';
 			$this->facetwp = FacetWP::init();
 		}
 
-		require_once LSX_CURRENCIES_PATH . 'includes/template-tags.php';
+		require_once TO_CURRENCY_PATH . 'includes/template-tags.php';
 	}
 
 	/**
@@ -125,7 +187,7 @@ class Currencies {
 		// Base currency — uses the existing Tour Operator 'currency' field.
 		// strtoupper() ensures the code matches money.js rate keys (e.g. 'ZAR' not 'zar').
 		if ( ! empty( $options['currency'] ) ) {
-			$this->base_currency = strtoupper( apply_filters( 'lsx_currencies_base_currency', sanitize_key( $options['currency'] ), $this ) );
+			$this->base_currency = strtoupper( apply_filters( 'to_currency_base_currency', sanitize_key( $options['currency'] ), $this ) );
 		}
 
 		if ( defined( 'LSX_BASE_CURRENCY' ) ) {
@@ -134,30 +196,30 @@ class Currencies {
 
 		// Additional currencies — stored as a comma-separated string by the
 		// multi-checkbox field rendered in Admin::currency_settings().
-		if ( ! empty( $options['lsx_currencies_additional'] ) ) {
-			$raw   = sanitize_text_field( $options['lsx_currencies_additional'] );
+		if ( ! empty( $options['to_currency_additional'] ) ) {
+			$raw   = sanitize_text_field( $options['to_currency_additional'] );
 			$codes = array_filter( array_map( 'strtoupper', array_map( 'sanitize_key', explode( ',', $raw ) ) ) );
 			if ( ! empty( $codes ) ) {
 				$this->additional_currencies = array_combine( $codes, $codes );
 			}
 		}
 
-		if ( ! empty( $options['lsx_currencies_multi_price'] ) ) {
-			$this->multi_prices = (bool) $options['lsx_currencies_multi_price'];
+		if ( ! empty( $options['to_currency_multi_price'] ) ) {
+			$this->multi_prices = (bool) $options['to_currency_multi_price'];
 		}
 
-		if ( ! empty( $options['lsx_currencies_convert_to_single'] ) ) {
-			$this->convert_to_single = (bool) $options['lsx_currencies_convert_to_single'];
+		if ( ! empty( $options['to_currency_convert_to_single'] ) ) {
+			$this->convert_to_single = (bool) $options['to_currency_convert_to_single'];
 		}
 
-		if ( ! empty( $options['lsx_currencies_remove_decimals'] ) ) {
-			$this->remove_decimals = (bool) $options['lsx_currencies_remove_decimals'];
+		if ( ! empty( $options['to_currency_remove_decimals'] ) ) {
+			$this->remove_decimals = (bool) $options['to_currency_remove_decimals'];
 		}
 
-		if ( defined( 'LSX_CURRENCIES_API_KEY' ) ) {
-			$this->app_id  = sanitize_text_field( LSX_CURRENCIES_API_KEY );
-		} else if ( ! empty( $options['lsx_currencies_openexchange_api'] ) ) {
-			$this->app_id  = sanitize_text_field( $options['lsx_currencies_openexchange_api'] );
+		if ( defined( 'TO_CURRENCY_API_KEY' ) ) {
+			$this->app_id  = sanitize_text_field( TO_CURRENCY_API_KEY );
+		} else if ( ! empty( $options['to_currency_openexchange_api'] ) ) {
+			$this->app_id  = sanitize_text_field( $options['to_currency_openexchange_api'] );
 		} else {
 			return false;
 		}
@@ -189,39 +251,39 @@ class Currencies {
 	 */
 	public function get_available_currencies() {
 		$free_currencies = array(
-			'AUD' => esc_html__( 'Australian Dollar', 'lsx-currencies' ),
-			'BRL' => esc_html__( 'Brazilian Real', 'lsx-currencies' ),
-			'GBP' => esc_html__( 'British Pound Sterling', 'lsx-currencies' ),
-			'CAD' => esc_html__( 'Canadian Dollar', 'lsx-currencies' ),
-			'CNY' => esc_html__( 'Chinese Yuan', 'lsx-currencies' ),
-			'EUR' => esc_html__( 'Euro', 'lsx-currencies' ),
-			'HKD' => esc_html__( 'Hong Kong Dollar', 'lsx-currencies' ),
-			'INR' => esc_html__( 'Indian Rupee', 'lsx-currencies' ),
-			'IDR' => esc_html__( 'Indonesia Rupiah', 'lsx-currencies' ),
-			'ILS' => esc_html__( 'Israeli Shekel', 'lsx-currencies' ),
-			'JPY' => esc_html__( 'Japanese Yen', 'lsx-currencies' ),
-			'MYR' => esc_html__( 'Malaysia Ringgit', 'lsx-currencies' ),
-			'NOK' => esc_html__( 'Norwegian Krone', 'lsx-currencies' ),
-			'NZD' => esc_html__( 'New Zealand Dollar', 'lsx-currencies' ),
-			'RUB' => esc_html__( 'Russian Ruble', 'lsx-currencies' ),
-			'SGD' => esc_html__( 'Singapore Dollar', 'lsx-currencies' ),
-			'ZAR' => esc_html__( 'South African Rand', 'lsx-currencies' ),
-			'SEK' => esc_html__( 'Swedish Krona', 'lsx-currencies' ),
-			'CHF' => esc_html__( 'Swiss Franc', 'lsx-currencies' ),
-			'USD' => esc_html__( 'United States Dollar', 'lsx-currencies' ),
+			'AUD' => esc_html__( 'Australian Dollar', 'to-currencies' ),
+			'BRL' => esc_html__( 'Brazilian Real', 'to-currencies' ),
+			'GBP' => esc_html__( 'British Pound Sterling', 'to-currencies' ),
+			'CAD' => esc_html__( 'Canadian Dollar', 'to-currencies' ),
+			'CNY' => esc_html__( 'Chinese Yuan', 'to-currencies' ),
+			'EUR' => esc_html__( 'Euro', 'to-currencies' ),
+			'HKD' => esc_html__( 'Hong Kong Dollar', 'to-currencies' ),
+			'INR' => esc_html__( 'Indian Rupee', 'to-currencies' ),
+			'IDR' => esc_html__( 'Indonesia Rupiah', 'to-currencies' ),
+			'ILS' => esc_html__( 'Israeli Shekel', 'to-currencies' ),
+			'JPY' => esc_html__( 'Japanese Yen', 'to-currencies' ),
+			'MYR' => esc_html__( 'Malaysia Ringgit', 'to-currencies' ),
+			'NOK' => esc_html__( 'Norwegian Krone', 'to-currencies' ),
+			'NZD' => esc_html__( 'New Zealand Dollar', 'to-currencies' ),
+			'RUB' => esc_html__( 'Russian Ruble', 'to-currencies' ),
+			'SGD' => esc_html__( 'Singapore Dollar', 'to-currencies' ),
+			'ZAR' => esc_html__( 'South African Rand', 'to-currencies' ),
+			'SEK' => esc_html__( 'Swedish Krona', 'to-currencies' ),
+			'CHF' => esc_html__( 'Swiss Franc', 'to-currencies' ),
+			'USD' => esc_html__( 'United States Dollar', 'to-currencies' ),
 		);
 
 		$paid_currencies = array(
-			'BWP' => esc_html__( 'Botswana Pula', 'lsx-currencies' ),
-			'KES' => esc_html__( 'Kenyan Shilling', 'lsx-currencies' ),
-			'LAK' => esc_html__( 'Laos Kip', 'lsx-currencies' ),
-			'MWK' => esc_html__( 'Malawian Kwacha', 'lsx-currencies' ),
-			'MZN' => esc_html__( 'Mozambique Metical', 'lsx-currencies' ),
-			'NAD' => esc_html__( 'Namibian Dollar', 'lsx-currencies' ),
-			'TZS' => esc_html__( 'Tanzania Shilling', 'lsx-currencies' ),
-			'AED' => esc_html__( 'United Arab Emirates Dirham', 'lsx-currencies' ),
-			'ZMW' => esc_html__( 'Zambian Kwacha', 'lsx-currencies' ),
-			'ZWL' => esc_html__( 'Zimbabwean Dollar', 'lsx-currencies' ),
+			'BWP' => esc_html__( 'Botswana Pula', 'to-currencies' ),
+			'KES' => esc_html__( 'Kenyan Shilling', 'to-currencies' ),
+			'LAK' => esc_html__( 'Laos Kip', 'to-currencies' ),
+			'MWK' => esc_html__( 'Malawian Kwacha', 'to-currencies' ),
+			'MZN' => esc_html__( 'Mozambique Metical', 'to-currencies' ),
+			'NAD' => esc_html__( 'Namibian Dollar', 'to-currencies' ),
+			'TZS' => esc_html__( 'Tanzania Shilling', 'to-currencies' ),
+			'AED' => esc_html__( 'United Arab Emirates Dirham', 'to-currencies' ),
+			'ZMW' => esc_html__( 'Zambian Kwacha', 'to-currencies' ),
+			'ZWL' => esc_html__( 'Zimbabwean Dollar', 'to-currencies' ),
 		);
 
 		if ( false !== $this->app_id ) {
@@ -234,13 +296,13 @@ class Currencies {
 
 	/**
 	 * Returns all currency symbols as an HTML-entity-keyed array.
-	 * Filterable via the `lsx_currencies_symbols` hook.
+	 * Filterable via the `to_currency_symbols` hook.
 	 *
 	 * @return array<string,string>
 	 */
 	public function get_currency_symbols() {
 		return apply_filters(
-			'lsx_currencies_symbols',
+			'to_currency_symbols',
 			array(
 				'AED' => '&#x62f;.&#x625;',
 				'AFN' => '&#x60b;',

@@ -4,18 +4,18 @@
  * Handles currency switching on the frontend using vanilla JS.
  * Works with the navigation-submenu HTML structure output by render.php:
  *   - Top-level: <a> or <button> inside <li.wp-block-navigation-item.has-child>
- *   - Submenu items: <a data-lsx-currency="CODE"> inside
+ *   - Submenu items: <a data-to-currency="CODE"> inside
  *     <ul.wp-block-navigation__submenu-container>
  *
  * On currency selection:
  *   1. Write cookie.
- *   2. Convert all price spans (.amount.lsx-currencies) via money.js + accounting.js.
+ *   2. Convert all price spans (.amount.to-currencies) via money.js + accounting.js.
  *   3. Swap the top-level label and rebuild the submenu in-place (no page reload).
  *
- * @package LSX Currencies
+ * @package Tour Operator Currency Switcher
  */
 
-/* global lsx_currencies_params, fx, accounting */
+/* global to_currency_params, fx, accounting */
 
 ( function () {
 	'use strict';
@@ -54,7 +54,7 @@
 	// Price conversion
 	// -------------------------------------------------------------------------
 
-	const params = ( typeof lsx_currencies_params !== 'undefined' ) ? lsx_currencies_params : null;
+	const params = ( typeof to_currency_params !== 'undefined' ) ? to_currency_params : null;
 
 	if ( ! params ) {
 		return;
@@ -67,7 +67,7 @@
 			return;
 		}
 
-		document.querySelectorAll( '.amount.lsx-currencies' ).forEach( function ( wrapper ) {
+		document.querySelectorAll( '.amount.to-currencies' ).forEach( function ( wrapper ) {
 			const valueEl = wrapper.querySelector( '.value' );
 			if ( ! valueEl ) {
 				return;
@@ -124,7 +124,7 @@
 		let html = '<span class="wp-block-navigation-item__label">' + code;
 		if ( showSymbol && params.symbols && params.symbols[ code ] ) {
 			const symbolSpan = document.createElement( 'span' );
-			symbolSpan.className = 'lsx-currency-symbol';
+			symbolSpan.className = 'to-currency-symbol';
 			symbolSpan.setAttribute( 'aria-hidden', 'true' );
 			symbolSpan.textContent = params.symbols[ code ];
 			html += ' ' + symbolSpan.outerHTML;
@@ -157,20 +157,20 @@
 		}
 
 		// Remove the newly selected currency from the submenu.
-		const toRemove = submenu.querySelector( 'a[data-lsx-currency="' + newCurrency + '"]' );
+		const toRemove = submenu.querySelector( 'a[data-to-currency="' + newCurrency + '"]' );
 		if ( toRemove ) {
 			toRemove.closest( 'li' )?.remove();
 		}
 
 		// Add the previously active currency into the submenu if it is not already there.
-		const alreadyPresent = submenu.querySelector( 'a[data-lsx-currency="' + oldCurrent + '"]' );
+		const alreadyPresent = submenu.querySelector( 'a[data-to-currency="' + oldCurrent + '"]' );
 		if ( ! alreadyPresent ) {
 			const li = document.createElement( 'li' );
 			li.className = 'wp-block-navigation-item wp-block-navigation-link';
 			const a = document.createElement( 'a' );
 			a.className = 'wp-block-navigation-item__content';
 			a.href = '#' + oldCurrent.toLowerCase();
-			a.dataset.lsxCurrency = oldCurrent;
+			a.dataset.toCurrency = oldCurrent;
 			a.innerHTML = buildLabelHTML( oldCurrent, showSymbol );
 			li.appendChild( a );
 			submenu.appendChild( li );
@@ -182,7 +182,7 @@
 
 	// Track the live current currency across all switchers.
 	let activeCurrency = sanitiseCurrencyCode(
-		getCookie( 'lsx_currencies_choice' ) || params.current || params.base
+		getCookie( 'to_currency_choice' ) || params.current || params.base
 	);
 
 	function switchCurrency( newCode ) {
@@ -194,10 +194,10 @@
 		const previous = activeCurrency;
 		activeCurrency = code;
 
-		setCookie( 'lsx_currencies_choice', code );
+		setCookie( 'to_currency_choice', code );
 		updatePrices( code );
 
-		document.querySelectorAll( '.wp-block-lsx-currencies-currency-switcher' ).forEach( function ( switcher ) {
+		document.querySelectorAll( '.wp-block-to-currencies-currency-switcher' ).forEach( function ( switcher ) {
 			updateSwitcher( switcher, code, previous );
 		} );
 	}
@@ -209,7 +209,7 @@
 	function attachItemHandler( switcherLi, linkEl ) {
 		linkEl.addEventListener( 'click', function ( e ) {
 			e.preventDefault();
-			const code = sanitiseCurrencyCode( linkEl.dataset.lsxCurrency || '' );
+			const code = sanitiseCurrencyCode( linkEl.dataset.toCurrency || '' );
 			if ( code ) {
 				switchCurrency( code );
 				// Close the submenu (navigation block manages aria-expanded state via its own JS;
@@ -224,7 +224,7 @@
 	}
 
 	function attachSwitcherHandlers( switcherLi ) {
-		switcherLi.querySelectorAll( 'a[data-lsx-currency]' ).forEach( function ( link ) {
+		switcherLi.querySelectorAll( 'a[data-to-currency]' ).forEach( function ( link ) {
 			attachItemHandler( switcherLi, link );
 		} );
 	}
@@ -239,7 +239,7 @@
 			fx.rates = params.rates || {};
 		}
 
-		const stored = getCookie( 'lsx_currencies_choice' );
+		const stored = getCookie( 'to_currency_choice' );
 		if ( stored ) {
 			activeCurrency = sanitiseCurrencyCode( stored );
 		}
@@ -248,7 +248,7 @@
 			updatePrices( activeCurrency );
 		}
 
-		document.querySelectorAll( '.wp-block-lsx-currencies-currency-switcher' ).forEach( function ( switcher ) {
+		document.querySelectorAll( '.wp-block-to-currencies-currency-switcher' ).forEach( function ( switcher ) {
 			attachSwitcherHandlers( switcher );
 		} );
 	}

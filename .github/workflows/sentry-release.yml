@@ -39,9 +39,9 @@ jobs:
         if: env.SENTRY_AUTH_TOKEN != ''
         id: version
         run: |
-          version=$(sed -n "s/.*define( *'LSX_CURRENCIES_VER', *'\([^']*\)'.*/\1/p" lsx-currencies.php)
+          version=$(sed -n "s/.*define( *'TO_CURRENCY_VER', *'\([^']*\)'.*/\1/p" to-currencies.php)
           if [ -z "$version" ]; then
-            echo "::error::Could not read LSX_CURRENCIES_VER from lsx-currencies.php."
+            echo "::error::Could not read TO_CURRENCY_VER from to-currencies.php."
             exit 1
           fi
           # Must match lsx_to_sentry_component_release() in Tour Operator's includes/sentry.php.

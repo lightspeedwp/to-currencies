@@ -1,15 +1,15 @@
 <?php
 /**
- * LSX Currency FacetWP Class
+ * Tour Operator Currency Switcher FacetWP Class
  *
- * @package   LSX Currencies
+ * @package   Tour Operator Currency Switcher
  * @author    LightSpeed
  * @license   GPL3
  * @link
  * @copyright 2019 LightSpeed
  */
 
-namespace lsx\currencies\classes;
+namespace to\currency\classes;
 
 /**
  * Holds the WooCommerce Integrations
@@ -19,7 +19,7 @@ class FacetWP {
 	/**
 	 * Holds instance of the class
 	 *
-	 * @var object \lsx\currencies\classes\FacetWP()
+	 * @var object \to\currency\classes\FacetWP()
 	 */
 	private static $instance;
 
@@ -35,7 +35,7 @@ class FacetWP {
 	 */
 	public function __construct() {
 		add_filter( 'facetwp_indexer_row_data', array( $this, 'facetwp_index_row_data' ), 20, 2 );
-		add_action( 'lsx_currencies_rates_refreshed', array( $this, 'refresh_the_currencies' ), 20 );
+		add_action( 'to_currency_rates_refreshed', array( $this, 'refresh_the_currencies' ), 20 );
 	}
 
 	/**
@@ -59,18 +59,18 @@ class FacetWP {
 			case 'cf/price':
 				// only convert a price to the base currency if the setting is active.
 				// If $rows is empty then there is no base currency set.
-				if ( true === lsx_currencies()->convert_to_single && empty( $rows ) ) {
-					lsx_currencies()->frontend->set_defaults();
+				if ( true === to_currency()->convert_to_single && empty( $rows ) ) {
+					to_currency()->frontend->set_defaults();
 					$additional_prices = get_post_meta( $params['defaults']['post_id'], 'additional_prices', false );
 
-					if ( ! empty( $additional_prices ) && isset( $additional_prices[0] ) && ! empty( $additional_prices[0] ) && ! empty( lsx_currencies()->frontend->rates ) ) {
+					if ( ! empty( $additional_prices ) && isset( $additional_prices[0] ) && ! empty( $additional_prices[0] ) && ! empty( to_currency()->frontend->rates ) ) {
 						$row_currency     = $additional_prices[0]['currency'];
 						$row_value        = (int) $additional_prices[0]['amount'];
 						if ( '' !== $row_value && null !== $row_value ) {
-							$current_currency = lsx_currencies()->frontend->current_currency;
-							$usd_value        = $row_value / lsx_currencies()->frontend->rates->$row_currency;
+							$current_currency = to_currency()->frontend->current_currency;
+							$usd_value        = $row_value / to_currency()->frontend->rates->$row_currency;
 							if ( $row_currency !== $current_currency ) {
-								$usd_value = $usd_value * lsx_currencies()->frontend->rates->$current_currency;
+								$usd_value = $usd_value * to_currency()->frontend->rates->$current_currency;
 							}
 							$new_row                        = $params['defaults'];
 							$new_row['facet_value']         = round( $usd_value, 0 );
@@ -93,7 +93,7 @@ class FacetWP {
 	 * @return void
 	 */
 	public function refresh_the_currencies() {
-		if ( true === lsx_currencies()->convert_to_single ) {
+		if ( true === to_currency()->convert_to_single ) {
 			add_action( 'wp_footer', array( $this, 'trigger_the_index' ) );
 		}
 	}

@@ -40,7 +40,7 @@ gulp.task('default', function() {
 	console.log('gulp compile-css    to compile the scss to css');
 	console.log('gulp compile-js     to compile the js to min.js');
 	console.log('gulp watch          to continue watching the files for changes');
-	console.log('gulp wordpress-lang to compile the lsx-currencies.pot, en_EN.po and en_EN.mo');
+	console.log('gulp wordpress-lang to compile the to-currencies.pot, en_EN.po and en_EN.mo');
 });
 
 gulp.task('styles', function () {
@@ -90,7 +90,7 @@ gulp.task('styles-rtl', function () {
 gulp.task('compile-css', ['styles', 'styles-rtl']);
 
 gulp.task('js', function() {
-	return gulp.src('assets/js/src/lsx-currencies.js')
+	return gulp.src('assets/js/src/to-currencies.js')
 		.pipe(plumber({
 			errorHandler: function(err) {
 				console.log(err);
@@ -99,13 +99,13 @@ gulp.task('js', function() {
 		}))
 		.pipe(jshint())
 		//.pipe(errorreporter)
-		.pipe(concat('lsx-currencies.min.js'))
+		.pipe(concat('to-currencies.min.js'))
 		.pipe(uglify())
 		.pipe(gulp.dest('assets/js'))
 });
 
 gulp.task('admin-js', function() {
-	return gulp.src('assets/js/src/lsx-currencies-admin.js')
+	return gulp.src('assets/js/src/to-currencies-admin.js')
 		.pipe(plumber({
 			errorHandler: function(err) {
 				console.log(err);
@@ -114,7 +114,7 @@ gulp.task('admin-js', function() {
 		}))
 		.pipe(jshint())
 		//.pipe(errorreporter)
-		.pipe(concat('lsx-currencies-admin.min.js'))
+		.pipe(concat('to-currencies-admin.min.js'))
 		.pipe(uglify())
 		.pipe(gulp.dest('assets/js'))
 });
@@ -135,19 +135,19 @@ gulp.task('wordpress-pot', function() {
 	return gulp.src('**/*.php')
 		.pipe(sort())
 		.pipe(wppot({
-			domain: 'lsx-currencies',
-			package: 'lsx-currencies',
+			domain: 'to-currencies',
+			package: 'to-currencies',
 			team: 'LightSpeed <webmaster@lsdev.biz>'
 		}))
-		.pipe(gulp.dest('languages/lsx-currencies.pot'))
+		.pipe(gulp.dest('languages/to-currencies.pot'))
 });
 
 gulp.task('wordpress-po', function() {
 	return gulp.src('**/*.php')
 		.pipe(sort())
 		.pipe(wppot({
-			domain: 'lsx-currencies',
-			package: 'lsx-currencies',
+			domain: 'to-currencies',
+			package: 'to-currencies',
 			team: 'LightSpeed <webmaster@lsdev.biz>'
 		}))
 		.pipe(gulp.dest('languages/en_EN.po'))

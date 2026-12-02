@@ -2,7 +2,7 @@
 # This file is distributed under the GPL3.
 msgid ""
 msgstr ""
-"Project-Id-Version: LSX Currencies 2.0.0\n"
+"Project-Id-Version: Tour Operator Currency Switcher 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lsx-currencies\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,30 +12,30 @@ msgstr ""
 "POT-Creation-Date: 2026-07-30T07:32:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: lsx-currencies\n"
+"X-Domain: to-currencies\n"
 
 #. Plugin Name of the plugin
-#: lsx-currencies.php
-msgid "LSX Currencies"
+#: to-currencies.php
+msgid "Tour Operator Currency Switcher"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: lsx-currencies.php
+#: to-currencies.php
 msgid "https://www.lsdev.biz/product/lsx-currencies"
 msgstr ""
 
 #. Description of the plugin
-#: lsx-currencies.php
+#: to-currencies.php
 msgid "Currency switcher for Tour Operator — lets visitors choose their preferred display currency. Requires WordPress 7.0+."
 msgstr ""
 
 #. Author of the plugin
-#: lsx-currencies.php
+#: to-currencies.php
 msgid "LightSpeed"
 msgstr ""
 
 #. Author URI of the plugin
-#: lsx-currencies.php
+#: to-currencies.php
 msgid "https://www.lsdev.biz/"
 msgstr ""
 

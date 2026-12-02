@@ -11,7 +11,7 @@
  *   $content     (string)   Inner block content (unused — no inner blocks).
  *   $block       (WP_Block) Block instance, used for context.
  *
- * @package LSX Currencies
+ * @package Tour Operator Currency Switcher
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Block render.php: variables are file-scoped, not global.
@@ -20,15 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'lsx_currencies' ) ) {
+
+if ( ! function_exists( 'to_currency' ) ) {
 	return;
 }
 
 /* @var WP_Block $block WordPress passes this variable automatically for render.php files. */
 
-$currencies       = lsx_currencies()->additional_currencies;
-$base_currency    = lsx_currencies()->base_currency;
-$currency_symbols = lsx_currencies()->currency_symbols;
+$currencies       = to_currency()->additional_currencies;
+$base_currency    = to_currency()->base_currency;
+$currency_symbols = to_currency()->currency_symbols;
 $show_symbol      = ! empty( $attributes['showSymbol'] );
 
 // Full list: base currency first, then additional.
@@ -41,8 +42,8 @@ if ( count( $all_currencies ) < 2 ) {
 
 // Determine selected currency from cookie; fall back to base.
 $current = $base_currency;
-if ( isset( $_COOKIE['lsx_currencies_choice'] ) ) {
-	$current = strtoupper( sanitize_key( $_COOKIE['lsx_currencies_choice'] ) );
+if ( isset( $_COOKIE['to_currency_choice'] ) ) {
+	$current = strtoupper( sanitize_key( $_COOKIE['to_currency_choice'] ) );
 }
 if ( ! array_key_exists( $current, $all_currencies ) ) {
 	$current = $base_currency;
@@ -116,13 +117,13 @@ $wp_context_json = wp_json_encode(
 // ── Aria label ────────────────────────────────────────────────────────────────
 $aria_label = sprintf(
 	/* translators: %s: current currency code shown in the navigation. */
-	__( '%s submenu', 'lsx-currencies' ),
+	__( '%s submenu', 'to-currencies' ),
 	esc_html( $current )
 );
 
 // ── <li> wrapper attributes ───────────────────────────────────────────────────
 // get_block_wrapper_attributes() also adds the block's own CSS class
-// (wp-block-lsx-currencies-currency-switcher) which is used by view.js.
+// (wp-block-to-currencies-currency-switcher) which is used by view.js.
 $wrapper_attributes = get_block_wrapper_attributes(
 	array(
 		'class'                    => implode( ' ', $li_classes ),
@@ -150,7 +151,7 @@ $render_label = function ( $code ) use ( $currency_symbols, $show_symbol ) {
 	$code  = strtoupper( sanitize_key( $code ) );
 	$label = '<span class="wp-block-navigation-item__label">' . esc_html( $code );
 	if ( $show_symbol && ! empty( $currency_symbols[ $code ] ) ) {
-		$label .= ' <span class="lsx-currency-symbol" aria-hidden="true">' . $currency_symbols[ $code ] . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Symbols are HTML entities from the plugin's own hardcoded array; esc_html() would double-encode them.
+		$label .= ' <span class="to-currency-symbol" aria-hidden="true">' . $currency_symbols[ $code ] . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Symbols are HTML entities from the plugin's own hardcoded array; esc_html() would double-encode them.
 	}
 	$label .= '</span>';
 	return $label;
@@ -222,7 +223,7 @@ if ( ! empty( $nav_context['customOverlayBackgroundColor'] ) ) {
 				<li class="wp-block-navigation-item wp-block-navigation-link">
 					<a class="wp-block-navigation-item__content"
 						href="#<?php echo esc_attr( strtolower( $code ) ); ?>"
-						data-lsx-currency="<?php echo esc_attr( $code ); ?>">
+						data-to-currency="<?php echo esc_attr( $code ); ?>">
 						<?php echo $render_label( $code ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</a>
 				</li>

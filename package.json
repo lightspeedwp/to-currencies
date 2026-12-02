@@ -1,5 +1,5 @@
 {
-  "name": "lsx-currencies",
+  "name": "to-currencies",
   "version": "2.0.0",
   "description": "Currencies for LSX and Tour Operator",
   "scripts": {
@@ -7,13 +7,13 @@
     "start": "wp-scripts start",
     "lint:js": "wp-scripts lint-js",
     "lint:style": "wp-scripts lint-style",
- 	"build-pot": "wp i18n make-pot . languages/lsx-currencies.pot --exclude=node_modules,vendor,build",
-    "build-mopo": "rm -R languages/lsx-currencies-en_EN.mo && cp languages/lsx-currencies.pot languages/lsx-currencies-en_EN.po && wp i18n make-mo languages",
-    "translate-US": "cp languages/lsx-currencies-en_EN.po languages/lsx-currencies-en_US.po && cp languages/lsx-currencies-en_EN.mo languages/lsx-currencies-en_US.mo"
+ 	"build-pot": "wp i18n make-pot . languages/to-currencies.pot --exclude=node_modules,vendor,build",
+    "build-mopo": "rm -R languages/to-currencies-en_EN.mo && cp languages/to-currencies.pot languages/to-currencies-en_EN.po && wp i18n make-mo languages",
+    "translate-US": "cp languages/to-currencies-en_EN.po languages/to-currencies-en_US.po && cp languages/to-currencies-en_EN.mo languages/to-currencies-en_US.mo"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lightspeeddevelopment/lsx-currencies"
+    "url": "git+https://github.com/lightspeedwp/to-currencies"
   },
   "keywords": [
     "lsx",
@@ -24,9 +24,9 @@
   "author": "LightSpeed",
   "license": "GPL-3.0",
   "bugs": {
-    "url": "https://github.com/lightspeeddevelopment/lsx-currencies/issues"
+    "url": "https://github.com/lightspeedwp/to-currencies/issues"
   },
-  "homepage": "https://github.com/lightspeeddevelopment/lsx-currencies#readme",
+  "homepage": "https://github.com/lightspeedwp/to-currencies#readme",
   "devDependencies": {
     "@wordpress/scripts": "^34.0.0"
   },

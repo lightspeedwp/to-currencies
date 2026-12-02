@@ -6,6 +6,15 @@
 - Sentry release workflow (TO-271). Tour Operator reports this plugin's errors from developers' local sites with the release `to-currencies@<version>+<short commit>`. Each push now creates that release in the `tour-operator-server` and `tour-operator-frontend` projects, with linked commits for suspect commits and source maps for `build/`. `SENTRY_SOURCEMAPS=1 npm run build` writes hidden source maps without changing the built JavaScript. The workflow skips itself until the `TO_EXTENSIONS_ACTIONS` secret is set.
 
 ### Changed
+- **Breaking:** the plugin is renamed from LSX Currencies to Tour Operator Currency Switcher, and every slug moves to `to-currencies` or `to_currency`:
+  - Main file `lsx-currencies.php` → `to-currencies.php`. WordPress treats this as a different plugin, so it must be reactivated after the update.
+  - Text domain `lsx-currencies` → `to-currencies`, with the language files renamed to match.
+  - Block `lsx-currencies/currency-switcher` → `to-currencies/currency-switcher`; CSS classes `lsx-currencies` → `to-currencies` and `lsx-currency-*` → `to-currency-*`; data attribute `data-lsx-currency` → `data-to-currency`.
+  - Constants `LSX_CURRENCIES_*` → `TO_CURRENCY_*` (including `TO_CURRENCY_API_KEY`), and namespace `lsx\currencies\classes` → `to\currency\classes`.
+  - Functions, hooks and options `lsx_currencies*` → `to_currency*`: `to_currency()`, `to_currency_get_price_html()`, the `to_currency_base_currency`, `to_currency_js_params` and `to_currency_nav_additional_items` filters, the `to_currency_rates_refreshed` action, the `to_currency_choice` cookie and the `to_currency_params` script variable.
+  - Script handles `lsx-moneyjs` / `lsx-accountingjs` → `to-currencies-moneyjs` / `to-currencies-accountingjs`.
+- A one-time migration (`Currencies::maybe_migrate()`, flagged by the `to_currency_migrated` option) moves the `lsx_currencies_*` keys in `lsx_to_settings` to `to_currency_*`, moves the `lsx_currencies_rates` and `lsx_currencies_rates_updated` options, deletes the unused `lsx_currencies_rates_lock` option, and rewrites saved `wp:lsx-currencies/` block markup in posts, navigation menus and templates.
+- The WordPress.org deploy workflow still uses the `lsx-currencies` SVN slug, because that is the plugin's existing WordPress.org listing.
 - Renovate now handles dependency updates, set by `renovate.json`: weekly on Monday mornings (Africa/Johannesburg) for npm, Composer and GitHub Actions, with a weekly lock-file refresh. Major updates and lock-file refreshes open as draft pull requests, and Mergify only merges a Renovate pull request once the PHP syntax check passes.
 - Renovate's config sets `forkProcessing` to `enabled`. This repository is a GitHub fork of `lsx-currencies`, and Renovate skips forks unless their config opts in.
 - The PHP syntax check runs on pull requests into `develop` as well as `master`, using `php -l` instead of the unmaintained `overtrue/phplint@master` action. The `Cancel` workflow, which failed on every run because GitHub disabled the `set-env` command, is replaced by a `concurrency` group.

@@ -1,6 +1,6 @@
-<p align="center"><a target="_blank" href="https://lsdev.biz/lsx/extensions/currencies/"><img src="https://www.lsdev.biz/lsx/wp-content/uploads/2020/10/lsx-currencies-banner-1544x500-1.jpg" alt="LSX Currencies Extension"></a>
+<p align="center"><a target="_blank" href="https://lsdev.biz/lsx/extensions/currencies/"><img src="https://www.lsdev.biz/lsx/wp-content/uploads/2020/10/lsx-currencies-banner-1544x500-1.jpg" alt="Tour Operator Currency Switcher Extension"></a>
 </p>
-<h1 align="center">LSX Currencies</h1>
+<h1 align="center">Tour Operator Currency Switcher</h1>
 
 
 
@@ -12,35 +12,35 @@
   <a href="http://gulpjs.com/"><img src="https://img.shields.io/badge/built%20with-gulp.js-green.svg" alt="Built with gulp.js"></a> 
 	</p>
 <p align="center">
-    <a href="https://codeclimate.com/github/lightspeeddevelopment/lsx-currencies/"><img src="https://codeclimate.com/github/lightspeeddevelopment/lsx-currencies/badges/gpa.svg" alt="Code Climate"></a>
-    <a href="https://scrutinizer-ci.com/g/lightspeeddevelopment/lsx-currencies/?branch=master"><img src="https://scrutinizer-ci.com/g/lightspeeddevelopment/lsx-currencies/badges/quality-score.png?b=master" alt="Scrutinizer"></a>
-    <a href="https://travis-ci.org/lightspeeddevelopment/lsx-currencies/"><img src="https://travis-ci.com/lightspeeddevelopment/lsx-currencies.svg?branch=master" alt="Build Status"></a>
+    <a href="https://codeclimate.com/github/lightspeedwp/to-currencies/"><img src="https://codeclimate.com/github/lightspeedwp/to-currencies/badges/gpa.svg" alt="Code Climate"></a>
+    <a href="https://scrutinizer-ci.com/g/lightspeedwp/to-currencies/?branch=master"><img src="https://scrutinizer-ci.com/g/lightspeedwp/to-currencies/badges/quality-score.png?b=master" alt="Scrutinizer"></a>
+    <a href="https://travis-ci.org/lightspeedwp/to-currencies/"><img src="https://travis-ci.com/lightspeedwp/to-currencies.svg?branch=master" alt="Build Status"></a>
 </p>
 
-The LSX Currencies extension gives your users the ability to switch between currencies when viewing a product or service. Choose the currencies you want to support and your base currency and you are good to go! 
+The Tour Operator Currency Switcher extension gives your users the ability to switch between currencies when viewing a product or service. Choose the currencies you want to support and your base currency and you are good to go! 
 
 ## Works with the LSX Theme
 Our [theme](https://lsx.lsdev.biz/) works perfectly with the Currencies Extension. We are always updating our software to add functionality, and maintain latest security protocols.
 
 ## Gutenberg Compatible Plugin
-Have you updated to the new WordPress Gutenberg editor? We've got you covered! The LSX Currencies Plugin has been optimised for the Gutenberg update. 
+Have you updated to the new WordPress Gutenberg editor? We've got you covered! The Tour Operator Currency Switcher Plugin has been optimised for the Gutenberg update. 
 
 ## It's free, and always will be.
-We’re firm believers in open source - that’s why the [LSX Currencies plugin](https://lsx.lsdev.biz/) is free, and that won't change. We are constantly maintaining and updating our extension so you have the latest and greatest abilities on your LSX Theme powered site. 
+We’re firm believers in open source - that’s why the [Tour Operator Currency Switcher plugin](https://lsx.lsdev.biz/) is free, and that won't change. We are constantly maintaining and updating our extension so you have the latest and greatest abilities on your LSX Theme powered site. 
 
-## LSX Currencies Documentation
+## Tour Operator Currency Switcher Documentation
 
-[LSX Currencies Documentation](https://lsx.lsdev.biz/documentation/lsx-currencies/) has everything you need to use the plugin.
+[Tour Operator Currency Switcher Documentation](https://lsx.lsdev.biz/documentation/lsx-currencies/) has everything you need to use the plugin.
 
-## LSX Currencies Help & Support
+## Tour Operator Currency Switcher Help & Support
 
 We offer premium support for this plugin. Premium support that can be purchased [via our website](https://www.lsdev.biz/services/support/).
 
-If you are experiencing issues with the LSX Currencies Plugin & have experience with Github, please log any bug issues you are having on the [LSX Currencies Github Issues](https://github.com/lightspeeddevelopment/lsx-currencies/issues/) page.
+If you are experiencing issues with the Tour Operator Currency Switcher Plugin & have experience with Github, please log any bug issues you are having on the [Tour Operator Currency Switcher Github Issues](https://github.com/lightspeedwp/to-currencies/issues/) page.
 
-## Contributing to the LSX Currencies Plugin
+## Contributing to the Tour Operator Currency Switcher Plugin
 
-If you're a developer who's spotted a bug issue and have a fix, or simply have functionality you think would extend our core theme, we are always happy to accept your contribution! Visit the [LSX Currencies Plugin on Github](https://github.com/lightspeeddevelopment/lsx-currencies/) and submit a Pull Request with your updates.
+If you're a developer who's spotted a bug issue and have a fix, or simply have functionality you think would extend our core theme, we are always happy to accept your contribution! Visit the [Tour Operator Currency Switcher Plugin on Github](https://github.com/lightspeedwp/to-currencies/) and submit a Pull Request with your updates.
 
 
 

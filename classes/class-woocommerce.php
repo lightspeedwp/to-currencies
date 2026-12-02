@@ -1,14 +1,14 @@
 <?php
 /**
- * LSX Currencies WooCommerce Integration
+ * Tour Operator Currency Switcher WooCommerce Integration
  *
- * @package   LSX Currencies
+ * @package   Tour Operator Currency Switcher
  * @author    LightSpeed
  * @license   GPL3
  * @copyright 2024 LightSpeed
  */
 
-namespace lsx\currencies\classes;
+namespace to\currency\classes;
 
 /**
  * Injects currency conversion data attributes into WooCommerce price output.
@@ -18,7 +18,7 @@ class WooCommerce {
 	/**
 	 * Singleton instance.
 	 *
-	 * @var \lsx\currencies\classes\WooCommerce
+	 * @var \to\currency\classes\WooCommerce
 	 */
 	private static $instance;
 
@@ -27,13 +27,13 @@ class WooCommerce {
 	 */
 	public function __construct() {
 		add_filter( 'wc_price', array( $this, 'price_filter' ), 300, 3 );
-		add_filter( 'lsx_currencies_base_currency', array( $this, 'set_base_currency' ), 10, 1 );
+		add_filter( 'to_currency_base_currency', array( $this, 'set_base_currency' ), 10, 1 );
 	}
 
 	/**
 	 * Return singleton instance.
 	 *
-	 * @return \lsx\currencies\classes\WooCommerce
+	 * @return \to\currency\classes\WooCommerce
 	 */
 	public static function init() {
 		if ( ! isset( self::$instance ) ) {
@@ -43,7 +43,7 @@ class WooCommerce {
 	}
 
 	/**
-	 * Adds a data-price-{CURRENCY} attribute and lsx-currencies class to WooCommerce
+	 * Adds a data-price-{CURRENCY} attribute and to-currencies class to WooCommerce
 	 * price HTML so the frontend JS can perform currency conversion on it.
 	 *
 	 * @param string $return Rendered price HTML.
@@ -56,13 +56,13 @@ class WooCommerce {
 			return $return;
 		}
 
-		$currency  = esc_attr( lsx_currencies()->base_currency );
+		$currency  = esc_attr( to_currency()->base_currency );
 		$raw_price = esc_attr( (float) $price );
 
 		// Inject data attribute before the existing class attribute.
 		$return = str_replace(
 			'class="woocommerce-Price-amount',
-			'data-price-' . $currency . '="' . $raw_price . '" class="woocommerce-Price-amount lsx-currencies',
+			'data-price-' . $currency . '="' . $raw_price . '" class="woocommerce-Price-amount to-currencies',
 			$return
 		);
 
@@ -70,7 +70,7 @@ class WooCommerce {
 	}
 
 	/**
-	 * Sync the LSX Currencies base currency to the WooCommerce store currency.
+	 * Sync the Tour Operator Currency Switcher base currency to the WooCommerce store currency.
 	 *
 	 * @param string $currency Current base currency code.
 	 * @return string

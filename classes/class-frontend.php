@@ -1,14 +1,14 @@
 <?php
 /**
- * LSX Currencies Frontend Class
+ * Tour Operator Currency Switcher Frontend Class
  *
- * @package   LSX Currencies
+ * @package   Tour Operator Currency Switcher
  * @author    LightSpeed
  * @license   GPL3
  * @copyright 2024 LightSpeed
  */
 
-namespace lsx\currencies\classes;
+namespace to\currency\classes;
 
 /**
  * Handles frontend price-wrapping and exchange-rate fetching.
@@ -19,7 +19,7 @@ class Frontend {
 	/**
 	 * Singleton instance.
 	 *
-	 * @var \lsx\currencies\classes\Frontend
+	 * @var \to\currency\classes\Frontend
 	 */
 	private static $instance;
 
@@ -59,7 +59,7 @@ class Frontend {
 	/**
 	 * Return singleton instance.
 	 *
-	 * @return \lsx\currencies\classes\Frontend
+	 * @return \to\currency\classes\Frontend
 	 */
 	public static function init() {
 		if ( ! isset( self::$instance ) ) {
@@ -77,12 +77,12 @@ class Frontend {
 	 * option gates how often we attempt a refresh (every 24 hours).
 	 */
 	public function set_defaults() {
-		$this->rates  = get_option( 'lsx_currencies_rates', false );
-		$last_updated = (int) get_option( 'lsx_currencies_rates_updated', 0 );
+		$this->rates  = get_option( 'to_currency_rates', false );
+		$last_updated = (int) get_option( 'to_currency_rates_updated', 0 );
 		$needs_refresh = ( false === $this->rates ) || ( ( time() - $last_updated ) >= DAY_IN_SECONDS );
 
 		if ( $needs_refresh ) {
-			$api_url  = esc_url_raw( lsx_currencies()->api_url );
+			$api_url  = esc_url_raw( to_currency()->api_url );
 			$response = wp_safe_remote_get( $api_url, array( 'timeout' => 10 ) );
 
 			if ( is_wp_error( $response ) ) {
@@ -94,35 +94,35 @@ class Frontend {
 				if ( ! empty( $decoded->error ) ) {
 					$this->rates_message = sanitize_text_field( $decoded->description );
 				} elseif ( empty( $body ) ) {
-					$this->rates_message = esc_html__( 'Error: API response is empty.', 'lsx-currencies' );
+					$this->rates_message = esc_html__( 'Error: API response is empty.', 'to-currencies' );
 				} elseif ( is_object( $decoded ) && isset( $decoded->rates ) ) {
 					$this->rates         = $decoded->rates;
-					$this->rates_message = esc_html__( 'Success (new request).', 'lsx-currencies' );
-					update_option( 'lsx_currencies_rates', $this->rates, false );
-					update_option( 'lsx_currencies_rates_updated', time(), false );
-					do_action( 'lsx_currencies_rates_refreshed' );
+					$this->rates_message = esc_html__( 'Success (new request).', 'to-currencies' );
+					update_option( 'to_currency_rates', $this->rates, false );
+					update_option( 'to_currency_rates_updated', time(), false );
+					do_action( 'to_currency_rates_refreshed' );
 				} else {
-					$this->rates_message = esc_html__( 'Error: Invalid API response format.', 'lsx-currencies' );
+					$this->rates_message = esc_html__( 'Error: Invalid API response format.', 'to-currencies' );
 				}
 			}
 		} else {
-			$this->rates_message = esc_html__( 'Success (from cache).', 'lsx-currencies' );
+			$this->rates_message = esc_html__( 'Success (from cache).', 'to-currencies' );
 		}
 
 		// Resolve current currency from cookie.
-		$cookie = isset( $_COOKIE['lsx_currencies_choice'] ) ? sanitize_key( $_COOKIE['lsx_currencies_choice'] ) : '';
+		$cookie = isset( $_COOKIE['to_currency_choice'] ) ? sanitize_key( $_COOKIE['to_currency_choice'] ) : '';
 		if ( '' !== $cookie ) {
 			$uppercased         = strtoupper( $cookie );
-			$available          = lsx_currencies()->available_currencies;
+			$available          = to_currency()->available_currencies;
 			$this->current_currency = ( is_array( $available ) && array_key_exists( $uppercased, $available ) )
 				? $uppercased
-				: lsx_currencies()->base_currency;
+				: to_currency()->base_currency;
 		} else {
-			$this->current_currency = lsx_currencies()->base_currency;
+			$this->current_currency = to_currency()->base_currency;
 		}
 
-		if ( lsx_currencies()->convert_to_single ) {
-			$this->current_currency = lsx_currencies()->base_currency;
+		if ( to_currency()->convert_to_single ) {
+			$this->current_currency = to_currency()->base_currency;
 		}
 	}
 
@@ -133,8 +133,8 @@ class Frontend {
 	 */
 	public function get_available_symbols() {
 		$symbols             = array();
-		$additional_currencies = lsx_currencies()->additional_currencies;
-		$all_symbols           = lsx_currencies()->currency_symbols;
+		$additional_currencies = to_currency()->additional_currencies;
+		$all_symbols           = to_currency()->currency_symbols;
 
 		if ( ! empty( $additional_currencies ) ) {
 			foreach ( array_keys( $additional_currencies ) as $code ) {
@@ -173,10 +173,10 @@ class Frontend {
 			$value = preg_replace( '/' . preg_quote( '.', '/' ) . '/', '', $value, $decimal_count - 1 );
 		}
 
-		$money_format = lsx_currencies()->remove_decimals ? 0 : 2;
+		$money_format = to_currency()->remove_decimals ? 0 : 2;
 
 		// Determine currency for this specific post.
-		$currency      = lsx_currencies()->base_currency;
+		$currency      = to_currency()->base_currency;
 		$tour_currency = get_post_meta( get_the_ID(), 'currency', true );
 		if ( ! empty( $tour_currency ) ) {
 			$currency = strtoupper( sanitize_key( $tour_currency ) );
@@ -185,8 +185,8 @@ class Frontend {
 		// Build additional data attributes for per-currency prices.
 		$additional_html    = '';
 		$additional_prices  = get_post_meta( get_the_ID(), 'additional_prices', true );
-		if ( lsx_currencies()->multi_prices && is_array( $additional_prices ) && ! empty( $additional_prices ) ) {
-			$allowed_codes = array_keys( lsx_currencies()->available_currencies );
+		if ( to_currency()->multi_prices && is_array( $additional_prices ) && ! empty( $additional_prices ) ) {
+			$allowed_codes = array_keys( to_currency()->available_currencies );
 			foreach ( $additional_prices as $a_price ) {
 				if ( empty( $a_price['currency'] ) || empty( $a_price['amount'] ) ) {
 					continue;
@@ -220,7 +220,7 @@ class Frontend {
 				break;
 
 			case 'total_percentage':
-				$amount = $amount_span . '%&nbsp;' . esc_html__( 'Off', 'lsx-currencies' );
+				$amount = $amount_span . '%&nbsp;' . esc_html__( 'Off', 'to-currencies' );
 				$before = str_replace( 'from', '', $before );
 				break;
 
@@ -230,7 +230,7 @@ class Frontend {
 				break;
 		}
 
-		$wrapper     = '<span class="amount lsx-currencies">' . $amount . '</span>';
+		$wrapper     = '<span class="amount to-currencies">' . $amount . '</span>';
 		$return_html = $before . $wrapper . $after;
 
 		return $return_html;
@@ -249,7 +249,7 @@ class Frontend {
 			$allowedtags['span'] = array();
 		}
 
-		$codes = array_keys( lsx_currencies()->available_currencies );
+		$codes = array_keys( to_currency()->available_currencies );
 		foreach ( $codes as $code ) {
 			$code = strtoupper( sanitize_key( $code ) );
 			$allowedtags['span'][ 'data-price-' . $code ] = true;
@@ -269,7 +269,7 @@ class Frontend {
 	 * @return mixed
 	 */
 	public function filter_post_meta( $metadata, $object_id, $meta_key, $single ) {
-		if ( lsx_currencies()->convert_to_single && 'price' === $meta_key ) {
+		if ( to_currency()->convert_to_single && 'price' === $meta_key ) {
 			$meta_cache = wp_cache_get( $object_id, 'post_meta' );
 			if ( ! is_array( $meta_cache ) || ! isset( $meta_cache[ $meta_key ] ) || '' === $meta_cache[ $meta_key ] ) {
 				return '0';

@@ -1,7 +1,7 @@
 /**
  * Currency Switcher Block — Inspector Controls
  *
- * @package LSX Currencies
+ * @package Tour Operator Currency Switcher
  */
 
 import { InspectorControls } from '@wordpress/block-editor';
@@ -21,10 +21,10 @@ export default function Inspector( { attributes, setAttributes } ) {
 
 	return (
 		<InspectorControls>
-			<PanelBody title={ __( 'Appearance', 'lsx-currencies' ) } initialOpen={ true }>
+			<PanelBody title={ __( 'Appearance', 'to-currencies' ) } initialOpen={ true }>
 				<ToggleControl
-					label={ __( 'Show Currency Symbol', 'lsx-currencies' ) }
-					help={ __( 'Display the currency symbol (e.g. $, €) alongside the code.', 'lsx-currencies' ) }
+					label={ __( 'Show Currency Symbol', 'to-currencies' ) }
+					help={ __( 'Display the currency symbol (e.g. $, €) alongside the code.', 'to-currencies' ) }
 					checked={ showSymbol }
 					onChange={ ( value ) => setAttributes( { showSymbol: value } ) }
 				/>

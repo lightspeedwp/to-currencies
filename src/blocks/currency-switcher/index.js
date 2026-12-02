@@ -4,7 +4,7 @@
  * Renders a static navigation-submenu preview inside the Navigation block editor.
  * The live switcher is server-rendered via render.php.
  *
- * @package LSX Currencies
+ * @package Tour Operator Currency Switcher
  */
 
 import { registerBlockType } from '@wordpress/blocks';
@@ -56,7 +56,7 @@ function Edit( { attributes, setAttributes } ) {
 				</a>
 				<button
 					className="wp-block-navigation__submenu-icon wp-block-navigation-submenu__toggle"
-					aria-label={ __( 'Currency switcher', 'lsx-currencies' ) }
+					aria-label={ __( 'Currency switcher', 'to-currencies' ) }
 					aria-expanded="false"
 				>
 					<Caret />

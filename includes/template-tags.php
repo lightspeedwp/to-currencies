@@ -1,8 +1,8 @@
 <?php
 /**
- * LSX Currencies Template Tags
+ * Tour Operator Currency Switcher Template Tags
  *
- * @package   LSX Currencies
+ * @package   Tour Operator Currency Switcher
  * @author    LightSpeed
  * @license   GPL3
  * @copyright 2024 LightSpeed
@@ -21,8 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array     $args    Options. 'currency_tag' (bool) — show/hide currency code label.
  * @return string
  */
-function lsx_currencies_get_price_html( $value = '', $post_id = false, $args = array() ) {
-	if ( ! function_exists( 'lsx_currencies' ) ) {
+function to_currency_get_price_html( $value = '', $post_id = false, $args = array() ) {
+	if ( ! function_exists( 'to_currency' ) ) {
 		return '';
 	}
 
@@ -43,10 +43,10 @@ function lsx_currencies_get_price_html( $value = '', $post_id = false, $args = a
 		array( 'currency_tag' => true )
 	);
 
-	$money_format = lsx_currencies()->remove_decimals ? 0 : 2;
+	$money_format = to_currency()->remove_decimals ? 0 : 2;
 
 	// Determine the applicable currency for this post.
-	$currency      = lsx_currencies()->base_currency;
+	$currency      = to_currency()->base_currency;
 	$tour_currency = get_post_meta( (int) $post_id, 'currency', true );
 	if ( ! empty( $tour_currency ) ) {
 		$currency = strtoupper( sanitize_key( $tour_currency ) );
@@ -66,5 +66,5 @@ function lsx_currencies_get_price_html( $value = '', $post_id = false, $args = a
 		. esc_html( $formatted_amount )
 		. '</span>';
 
-	return '<span class="amount lsx-currencies">' . $currency_span . $amount_span . '</span>';
+	return '<span class="amount to-currencies">' . $currency_span . $amount_span . '</span>';
 }

@@ -1,4 +1,4 @@
-/* lsx-currencies.css */
+/* to-currencies.css */
 .flag-icon { background-size: contain; background-position: 50%; background-repeat: no-repeat; position: relative; display: inline-block; width: 1.33333em; line-height: 1em; }
 
 .flag-icon:before { content: '\00a0'; }
@@ -1025,56 +1025,54 @@
 
 .flag-icon-un.flag-icon-squared { background-image: url(../flags/1x1/un.svg); }
 
-header.banner #top-menu .top-menu ul li.menu-item-currency a.current:before { display: inline-block; font-family: fontawesome; font-weight: normal; margin-right: 5px; content: '\f0d6'; }
+header.banner #top-menu .top-menu ul li.menu-item-currency a.current:before { display: inline-block; font-family: fontawesome; font-weight: normal; margin-left: 5px; content: '\f0d6'; }
 
-header.banner #top-menu .top-menu ul li.menu-item-currency .caret { margin-left: 5px; }
+header.banner #top-menu .top-menu ul li.menu-item-currency .caret { margin-right: 5px; }
 
-.menu-item-currency .currency-icon:after, .lsx-currencies .currency-icon:after { margin-left: 3px; margin-right: 3px; }
+.menu-item-currency .currency-icon:after, .to-currencies .currency-icon:after { margin-right: 3px; margin-left: 3px; }
 
-.menu-item-currency .currency-icon.usd:after, .lsx-currencies .currency-icon.usd:after, .menu-item-currency .currency-icon.nad:after, .lsx-currencies .currency-icon.nad:after, .menu-item-currency .currency-icon.cad:after, .lsx-currencies .currency-icon.cad:after, .menu-item-currency .currency-icon.hkd:after, .lsx-currencies .currency-icon.hkd:after, .menu-item-currency .currency-icon.sgd:after, .lsx-currencies .currency-icon.sgd:after, .menu-item-currency .currency-icon.nzd:after, .lsx-currencies .currency-icon.nzd:after, .menu-item-currency .currency-icon.aud:after, .lsx-currencies .currency-icon.aud:after { content: '\0024'; }
+.menu-item-currency .currency-icon.usd:after, .to-currencies .currency-icon.usd:after, .menu-item-currency .currency-icon.nad:after, .to-currencies .currency-icon.nad:after, .menu-item-currency .currency-icon.cad:after, .to-currencies .currency-icon.cad:after, .menu-item-currency .currency-icon.hkd:after, .to-currencies .currency-icon.hkd:after, .menu-item-currency .currency-icon.sgd:after, .to-currencies .currency-icon.sgd:after, .menu-item-currency .currency-icon.nzd:after, .to-currencies .currency-icon.nzd:after, .menu-item-currency .currency-icon.aud:after, .to-currencies .currency-icon.aud:after { content: '\0024'; }
 
-.menu-item-currency .currency-icon.eur:after, .lsx-currencies .currency-icon.eur:after { content: '\20AC'; }
+.menu-item-currency .currency-icon.eur:after, .to-currencies .currency-icon.eur:after { content: '\20AC'; }
 
-.menu-item-currency .currency-icon.gbp:after, .lsx-currencies .currency-icon.gbp:after { content: '\00A3'; }
+.menu-item-currency .currency-icon.gbp:after, .to-currencies .currency-icon.gbp:after { content: '\00A3'; }
 
-.menu-item-currency .currency-icon.zar:after, .lsx-currencies .currency-icon.zar:after { content: '\0052'; }
+.menu-item-currency .currency-icon.zar:after, .to-currencies .currency-icon.zar:after { content: '\0052'; }
 
-.menu-item-currency .currency-icon.brl:after, .lsx-currencies .currency-icon.brl:after { content: '\0052\0024'; }
+.menu-item-currency .currency-icon.brl:after, .to-currencies .currency-icon.brl:after { content: '\0052\0024'; }
 
-.menu-item-currency .currency-icon.bwp:after, .lsx-currencies .currency-icon.bwp:after { content: '\0050'; }
+.menu-item-currency .currency-icon.bwp:after, .to-currencies .currency-icon.bwp:after { content: '\0050'; }
 
-.menu-item-currency .currency-icon.cny:after, .lsx-currencies .currency-icon.cny:after, .menu-item-currency .currency-icon.jpy:after, .lsx-currencies .currency-icon.jpy:after { content: '\00A5'; }
+.menu-item-currency .currency-icon.cny:after, .to-currencies .currency-icon.cny:after, .menu-item-currency .currency-icon.jpy:after, .to-currencies .currency-icon.jpy:after { content: '\00A5'; }
 
-.menu-item-currency .currency-icon.inr:after, .lsx-currencies .currency-icon.inr:after { content: '\20B9'; }
+.menu-item-currency .currency-icon.inr:after, .to-currencies .currency-icon.inr:after { content: '\20B9'; }
 
-.menu-item-currency .currency-icon.idr:after, .lsx-currencies .currency-icon.idr:after { content: '\20B9'; }
+.menu-item-currency .currency-icon.idr:after, .to-currencies .currency-icon.idr:after { content: '\20B9'; }
 
-.menu-item-currency .currency-icon.ils:after, .lsx-currencies .currency-icon.ils:after { content: '\20AA'; }
+.menu-item-currency .currency-icon.ils:after, .to-currencies .currency-icon.ils:after { content: '\20AA'; }
 
-.menu-item-currency .currency-icon.kes:after, .lsx-currencies .currency-icon.kes:after { content: '\004b'; }
+.menu-item-currency .currency-icon.kes:after, .to-currencies .currency-icon.kes:after { content: '\004b'; }
 
-.menu-item-currency .currency-icon.lak:after, .lsx-currencies .currency-icon.lak:after { content: '\20ad'; }
+.menu-item-currency .currency-icon.lak:after, .to-currencies .currency-icon.lak:after { content: '\20ad'; }
 
-.menu-item-currency .currency-icon.mwk:after, .lsx-currencies .currency-icon.mwk:after { content: '\004d\004b'; }
+.menu-item-currency .currency-icon.mwk:after, .to-currencies .currency-icon.mwk:after { content: '\004d\004b'; }
 
-.menu-item-currency .currency-icon.myr:after, .lsx-currencies .currency-icon.myr:after { content: '\0052\004d'; }
+.menu-item-currency .currency-icon.myr:after, .to-currencies .currency-icon.myr:after { content: '\0052\004d'; }
 
-.menu-item-currency .currency-icon.mzn:after, .lsx-currencies .currency-icon.mzn:after { content: '\004d\0054'; }
+.menu-item-currency .currency-icon.mzn:after, .to-currencies .currency-icon.mzn:after { content: '\004d\0054'; }
 
-.menu-item-currency .currency-icon.nok:after, .lsx-currencies .currency-icon.nok:after, .menu-item-currency .currency-icon.sek:after, .lsx-currencies .currency-icon.sek:after { content: '\006b\0072'; }
+.menu-item-currency .currency-icon.nok:after, .to-currencies .currency-icon.nok:after, .menu-item-currency .currency-icon.sek:after, .to-currencies .currency-icon.sek:after { content: '\006b\0072'; }
 
-.menu-item-currency .currency-icon.rub:after, .lsx-currencies .currency-icon.rub:after { content: '\0440\0443\0431'; }
+.menu-item-currency .currency-icon.rub:after, .to-currencies .currency-icon.rub:after { content: '\0440\0443\0431'; }
 
-.menu-item-currency .currency-icon.chf:after, .lsx-currencies .currency-icon.chf:after { content: '\0043\0048\0046'; }
+.menu-item-currency .currency-icon.chf:after, .to-currencies .currency-icon.chf:after { content: '\0043\0048\0046'; }
 
-.menu-item-currency .currency-icon.tzs:after, .lsx-currencies .currency-icon.tzs:after { content: '\0054\0053\0068'; }
+.menu-item-currency .currency-icon.tzs:after, .to-currencies .currency-icon.tzs:after { content: '\0054\0053\0068'; }
 
-.menu-item-currency .currency-icon.aed:after, .lsx-currencies .currency-icon.aed:after { content: '\062f\002e\0625'; }
+.menu-item-currency .currency-icon.aed:after, .to-currencies .currency-icon.aed:after { content: '\062f\002e\0625'; }
 
-.menu-item-currency .currency-icon.zmw:after, .lsx-currencies .currency-icon.zmw:after { content: '\005a\006b'; }
+.menu-item-currency .currency-icon.zmw:after, .to-currencies .currency-icon.zmw:after { content: '\005a\006b'; }
 
-.menu-item-currency .currency-icon.zwl:after, .lsx-currencies .currency-icon.zwl:after { content: '\005a\0024'; }
+.menu-item-currency .currency-icon.zwl:after, .to-currencies .currency-icon.zwl:after { content: '\005a\0024'; }
 
-.lsx-currencies .currency-icon:after { margin-right: 0px; }
-
-/*# sourceMappingURL=maps/lsx-currencies.css.map */
+.to-currencies .currency-icon:after { margin-left: 0px; }

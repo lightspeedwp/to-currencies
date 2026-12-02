@@ -1,6 +1,6 @@
 <?php
 /**
- * LSX Currencies Admin Class
+ * Tour Operator Currency Switcher Admin Class
  *
  * Integrates with the Tour Operator settings page using the same hooks and
  * field-registration pattern as lsx\admin\Settings:
@@ -10,13 +10,13 @@
  *  - `lsx_to_framework_dashboard_tab_content`  → renders fields inside the
  *                                                 General settings page table.
  *
- * @package   LSX Currencies
+ * @package   Tour Operator Currency Switcher
  * @author    LightSpeed
  * @license   GPL3
  * @copyright 2024 LightSpeed
  */
 
-namespace lsx\currencies\classes;
+namespace to\currency\classes;
 
 /**
  * Registers currency fields into the Tour Operator settings page.
@@ -26,7 +26,7 @@ class Admin {
 	/**
 	 * Singleton instance.
 	 *
-	 * @var \lsx\currencies\classes\Admin
+	 * @var \to\currency\classes\Admin
 	 */
 	private static $instance;
 
@@ -44,7 +44,7 @@ class Admin {
 	/**
 	 * Return singleton instance.
 	 *
-	 * @return \lsx\currencies\classes\Admin
+	 * @return \to\currency\classes\Admin
 	 */
 	public static function init() {
 		if ( ! isset( self::$instance ) ) {
@@ -75,7 +75,7 @@ class Admin {
 	 * Inject our fields into the TO settings-fields array so they are included
 	 * in save_settings() and written to lsx_to_settings.
 	 *
-	 * Using type 'custom' for lsx_currencies_additional means output_fields()
+	 * Using type 'custom' for to_currency_additional means output_fields()
 	 * hits the default: branch and renders nothing — we render it ourselves.
 	 * The remaining fields (checkbox / text) are rendered by output_fields()
 	 * automatically when TO processes the 'currency' and 'api' sections.
@@ -85,37 +85,37 @@ class Admin {
 	 */
 	public function add_settings_fields( array $fields ) {
 		// ── Currency section ──────────────────────────────────────────────────
-		$fields['currency']['lsx_currencies_additional'] = array(
-			'label'   => esc_html__( 'Additional Currencies', 'lsx-currencies' ),
+		$fields['currency']['to_currency_additional'] = array(
+			'label'   => esc_html__( 'Additional Currencies', 'to-currencies' ),
 			'type'    => 'custom', // rendered manually; output_fields() skips unknown types
 			'default' => '',
 		);
 
-		$fields['currency']['lsx_currencies_multi_price'] = array(
-			'label'   => esc_html__( 'Enable Multiple Prices', 'lsx-currencies' ),
-			'desc'    => esc_html__( 'Allow per-currency pricing on tour posts via the additional_prices meta field.', 'lsx-currencies' ),
+		$fields['currency']['to_currency_multi_price'] = array(
+			'label'   => esc_html__( 'Enable Multiple Prices', 'to-currencies' ),
+			'desc'    => esc_html__( 'Allow per-currency pricing on tour posts via the additional_prices meta field.', 'to-currencies' ),
 			'type'    => 'checkbox',
 			'default' => 0,
 		);
 
-		$fields['currency']['lsx_currencies_convert_to_single'] = array(
-			'label'   => esc_html__( 'Convert to Single Currency', 'lsx-currencies' ),
-			'desc'    => esc_html__( 'Convert all prices to the base currency using live exchange rates.', 'lsx-currencies' ),
+		$fields['currency']['to_currency_convert_to_single'] = array(
+			'label'   => esc_html__( 'Convert to Single Currency', 'to-currencies' ),
+			'desc'    => esc_html__( 'Convert all prices to the base currency using live exchange rates.', 'to-currencies' ),
 			'type'    => 'checkbox',
 			'default' => 0,
 		);
 
-		$fields['currency']['lsx_currencies_remove_decimals'] = array(
-			'label'   => esc_html__( 'Remove Decimals', 'lsx-currencies' ),
-			'desc'    => esc_html__( 'Round all displayed prices to the nearest whole number.', 'lsx-currencies' ),
+		$fields['currency']['to_currency_remove_decimals'] = array(
+			'label'   => esc_html__( 'Remove Decimals', 'to-currencies' ),
+			'desc'    => esc_html__( 'Round all displayed prices to the nearest whole number.', 'to-currencies' ),
 			'type'    => 'checkbox',
 			'default' => 0,
 		);
 
 		// ── API section ───────────────────────────────────────────────────────
-		$fields['api']['lsx_currencies_openexchange_api'] = array(
-			'label'   => esc_html__( 'OpenExchangeRates API Key', 'lsx-currencies' ),
-			'desc'    => esc_html__( 'Optional. Unlocks additional currencies. Leave blank to use the free exchange-rate endpoint.', 'lsx-currencies' ),
+		$fields['api']['to_currency_openexchange_api'] = array(
+			'label'   => esc_html__( 'OpenExchangeRates API Key', 'to-currencies' ),
+			'desc'    => esc_html__( 'Optional. Unlocks additional currencies. Leave blank to use the free exchange-rate endpoint.', 'to-currencies' ),
 			'type'    => 'text',
 			'default' => '',
 		);
@@ -127,9 +127,9 @@ class Admin {
 	 * Renders the additional-currencies multi-checkbox field in the 'currency'
 	 * section of the TO General settings tab.
 	 *
-	 * The checkboxes update a hidden <input name="lsx_currencies_additional"> with
+	 * The checkboxes update a hidden <input name="to_currency_additional"> with
 	 * a comma-separated string so that TO's save_settings() can pick it up via
-	 * sanitize_text_field( $_POST['lsx_currencies_additional'] ).
+	 * sanitize_text_field( $_POST['to_currency_additional'] ).
 	 *
 	 * @param string $tab Current section identifier.
 	 */
@@ -139,25 +139,25 @@ class Admin {
 		}
 
 		$options     = get_option( 'lsx_to_settings', array() );
-		$saved_raw   = isset( $options['lsx_currencies_additional'] ) ? $options['lsx_currencies_additional'] : '';
+		$saved_raw   = isset( $options['to_currency_additional'] ) ? $options['to_currency_additional'] : '';
 		$saved_codes = array_filter( array_map( 'sanitize_key', explode( ',', $saved_raw ) ) );
-		$currencies  = lsx_currencies()->get_available_currencies();
+		$currencies  = to_currency()->get_available_currencies();
 		?>
-		<tr class="form-field lsx_currencies_additional">
-			<th scope="row"><?php esc_html_e( 'Additional Currencies', 'lsx-currencies' ); ?></th>
+		<tr class="form-field to_currency_additional">
+			<th scope="row"><?php esc_html_e( 'Additional Currencies', 'to-currencies' ); ?></th>
 			<td>
 				<input type="hidden"
-					name="lsx_currencies_additional"
-					id="lsx_currencies_additional_value"
+					name="to_currency_additional"
+					id="to_currency_additional_value"
 					value="<?php echo esc_attr( $saved_raw ); ?>">
 
-				<div class="lsx-currencies-checkboxes">
+				<div class="to-currencies-checkboxes">
 					<?php foreach ( $currencies as $code => $label ) :
 						$code    = sanitize_key( $code );
 						?>
 						<label style="display:inline-block;margin:0 12px 8px 0;">
 							<input type="checkbox"
-								class="lsx-currency-check"
+								class="to-currency-check"
 								data-code="<?php echo esc_attr( strtoupper( $code ) ); ?>"
 								<?php checked( in_array( $code, $saved_codes, true ) ); ?>>
 							<?php echo esc_html( strtoupper( $code ) . ' &mdash; ' . $label ); ?>
@@ -165,16 +165,16 @@ class Admin {
 					<?php endforeach; ?>
 				</div>
 				<br>
-				<small><?php esc_html_e( 'Currencies visitors can switch to using the Currency Switcher block.', 'lsx-currencies' ); ?></small>
+				<small><?php esc_html_e( 'Currencies visitors can switch to using the Currency Switcher block.', 'to-currencies' ); ?></small>
 
 				<script>
 				( function () {
-					var hidden = document.getElementById( 'lsx_currencies_additional_value' );
+					var hidden = document.getElementById( 'to_currency_additional_value' );
 					if ( ! hidden ) { return; }
-					document.querySelectorAll( '.lsx-currency-check' ).forEach( function ( cb ) {
+					document.querySelectorAll( '.to-currency-check' ).forEach( function ( cb ) {
 						cb.addEventListener( 'change', function () {
 							var codes = [];
-							document.querySelectorAll( '.lsx-currency-check:checked' ).forEach( function ( c ) {
+							document.querySelectorAll( '.to-currency-check:checked' ).forEach( function ( c ) {
 								codes.push( c.dataset.code );
 							} );
 							hidden.value = codes.join( ',' );
@@ -196,7 +196,7 @@ class Admin {
 	 * @param string $tab Current section identifier.
 	 */
 	public function api_settings( $tab ) {
-		// The 'lsx_currencies_openexchange_api' text field is already rendered by
+		// The 'to_currency_openexchange_api' text field is already rendered by
 		// TO's output_fields() at priority 15. Nothing extra needed here.
 		return;
 	}
