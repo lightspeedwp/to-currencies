@@ -16,6 +16,13 @@ namespace lsx\currencies\classes;
 class Block {
 
 	/**
+	 * Handle of the block's view script, which converts prices.
+	 *
+	 * @var string
+	 */
+	const VIEW_SCRIPT = 'lsx-currencies-currency-switcher-view-script';
+
+	/**
 	 * Singleton instance.
 	 *
 	 * @var \lsx\currencies\classes\Block
@@ -27,6 +34,7 @@ class Block {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_block' ) );
+		add_filter( 'render_block', array( $this, 'enqueue_for_prices' ), 10, 1 );
 	}
 
 	/**
@@ -94,6 +102,8 @@ class Block {
 				'i18n'              => array(
 					/* translators: %s: Currency code, such as USD. */
 					'pricesShownIn' => __( 'Prices are now shown in %s.', 'lsx-currencies' ),
+					/* translators: %s: Currency code, such as USD. */
+					'submenuLabel'  => __( '%s submenu', 'lsx-currencies' ),
 				),
 			)
 		);
@@ -118,7 +128,7 @@ class Block {
 		}
 
 		// Pass params to the block's view script.
-		$handle = 'lsx-currencies-currency-switcher-view-script';
+		$handle = self::VIEW_SCRIPT;
 		if ( wp_script_is( $handle, 'registered' ) ) {
 			wp_add_inline_script(
 				$handle,
@@ -126,5 +136,27 @@ class Block {
 				'before'
 			);
 		}
+	}
+
+	/**
+	 * Load the view script on any page that shows a price, not only pages with a switcher.
+	 *
+	 * WordPress only loads a block's viewScript where that block renders, so prices
+	 * on tour cards elsewhere stayed in their stored currency after a visitor chose
+	 * another one. Scripts enqueued while the page renders print in the footer.
+	 *
+	 * @param string $block_content Rendered block.
+	 * @return string
+	 */
+	public function enqueue_for_prices( $block_content ) {
+		if ( is_admin() || ! is_string( $block_content ) || false === strpos( $block_content, 'amount lsx-currencies' ) ) {
+			return $block_content;
+		}
+
+		if ( ! wp_script_is( self::VIEW_SCRIPT, 'enqueued' ) && wp_script_is( self::VIEW_SCRIPT, 'registered' ) ) {
+			wp_enqueue_script( self::VIEW_SCRIPT );
+		}
+
+		return $block_content;
 	}
 }

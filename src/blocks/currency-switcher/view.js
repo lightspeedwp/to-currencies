@@ -216,6 +216,12 @@
 			topContent.setAttribute( 'href', '#' + newCurrency.toLowerCase() );
 		}
 
+		// ── Keep the submenu toggle's label on the current currency ──────────
+		const toggle = switcherLi.querySelector( ':scope > .wp-block-navigation-submenu__toggle' );
+		if ( toggle && params.i18n && params.i18n.submenuLabel ) {
+			toggle.setAttribute( 'aria-label', params.i18n.submenuLabel.replace( '%s', newCurrency ) );
+		}
+
 		// ── Rebuild submenu ───────────────────────────────────────────────────
 		const submenu = switcherLi.querySelector( ':scope > .wp-block-navigation__submenu-container' );
 		if ( ! submenu ) {
